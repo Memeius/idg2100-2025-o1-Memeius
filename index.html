@@ -21,14 +21,17 @@
             The race is about to start! Each player controls a horse and has a key assigned. 
             Press your key as fast as you can to make your horse run. 
             The first horse to reach the finish line wins! 
-            Are you ready? Get set… GO!
+            Are you ready? Get set… 
         </p>
-        <p>Your timer could go here...</p>
+        
+        <countdown-timer id="timer" seconds="3"></countdown-timer>
     </header>
     <main>
             <h2>Race track</h2>
             <!-- Replace based on your project -->
-            {Your Race track component can go here}
+            <race-track>
+                <race-horse name="Freeze" key="f"></race-horse>
+            </race-track>
     </main>
 
     <aside>
@@ -40,10 +43,13 @@
             <!-- end delete -->
         </ul>
     </aside>
-    
+        <!--component script-->
+    <script type="module" src="components/countdown-timer.js"></script>
+    <script type="module" src="components/race-horse.js"></script>
+    <script type="module" src="components/race-track.js"></script>
     <footer>
         <!-- Replace based on your project -->
-        {Your-name-and-date-goes-here}
+        Marius Sandvik Bjørnstad
     </footer>
 </body>
 

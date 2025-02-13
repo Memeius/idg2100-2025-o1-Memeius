@@ -1,3 +1,4 @@
+//import {fireEvents} from "./event-fire.js"
 export default class RaceHorse extends HTMLElement {
     constructor(){
         super();
@@ -5,3 +6,4 @@ export default class RaceHorse extends HTMLElement {
         
     }
 }
+// THIS COMPONENT IS TO ADD FUNCTIONALITY WHERE THE KEYPRESSES WILL MOVE THE HORSES
