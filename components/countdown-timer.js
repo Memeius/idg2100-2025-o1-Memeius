@@ -18,7 +18,7 @@ export default class CountdownComponent extends HTMLElement {
     }
 
     startCountdown(){
-        this.goBtn.disabled = true// disable the button until the game i over
+        this.goBtn.disabled = true;// disable the button until the game i over
 
         this.countdownTimer = setInterval(() => {
             if (this.currentCount > 0){
