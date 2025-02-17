@@ -27,11 +27,8 @@ export default class RaceTrack extends HTMLElement {
 
         requestAnimationFrame(() => {
             this.trackLength = this.offsetWidth;
-
-            finishLine.style.left = `${this.trackLength - 100}px`
-            finishLine.style
-            console.log(`Finish Line Set: ${finishLine.style.left}`);
-        })
+            finishLine.style.left = `${this.trackLength - 100}px`;
+        });
     }
 
     updateTrackSize() {
@@ -62,9 +59,7 @@ export default class RaceTrack extends HTMLElement {
     }
 
     resetWinnerMsg() {
-        if (this.winnerMsg) {
-            this.winnerMsg.textContent = "Yet to be determined";
-        }
+        this.winnerMsg.textContent = "Yet to be determined";
     }
 
     getTemplateContent() {

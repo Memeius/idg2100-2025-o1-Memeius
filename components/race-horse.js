@@ -22,9 +22,9 @@ export default class RaceHorse extends HTMLElement {
             this.startGame();
         });
         document.addEventListener("resetGame", () => this.resetGame());
+        document.addEventListener("gameOver", () => this.isPlaying = false)
 
         this.track = this.closest("race-track");
-        
         this.laneHeight = this.track?.laneHeight || 70;
         this.lanePos();
     }
@@ -32,16 +32,10 @@ export default class RaceHorse extends HTMLElement {
 
     // take in attribute info from html with name and key button to press
     keyPress(event) {
-        if (!this.isPlaying) {
-            console.warn(`${this.name} ignored key press, isPlaying=false`);
-            return;
-        }
-
-
+        if (!this.isPlaying) return;
         if (event.key === this.key) {
             this.move();
             console.log(`${this.name} moved to position ${this.position}`);
-            //fireEvent("horse-moved", {name: this.name, position: this.position});
             this.track?.checkWinner(this); // check if the spesific horse has won 
         }
     }
@@ -52,16 +46,16 @@ export default class RaceHorse extends HTMLElement {
         this.updatePos();
         console.log(` Horse ${this.name} is now racing! isPlaying=${this.isPlaying}`);
 
-        this.keyHandler = (event) => this.keyPress(event);
-        document.addEventListener("keyup", (event) => this.keyPress(event));
+        if (!this.keyHandler) {
+            this.keyHandler = (event) => this.keyPress(event);
+            document.addEventListener("keyup", (event) => this.keyPress(event));   
+        }
     }
 
     move() {
         if (this.isPlaying) {
             this.position += this.speed;
             this.updatePos();
-        }else {
-            console.warn(`Horse ${this.name} tried to move but isPlaying=false`);
         }
     }
 
@@ -88,8 +82,6 @@ export default class RaceHorse extends HTMLElement {
     lanePos() {
         const horses = Array.from(this.track.querySelectorAll("race-horse"));
         const index = horses.indexOf(this);
-
-        this.laneHeight = this.track.laneHeight || 70
 
         const laneTop = index * this.track.laneHeight;
 
