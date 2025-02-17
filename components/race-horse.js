@@ -25,7 +25,7 @@ export default class RaceHorse extends HTMLElement {
 
         this.track = this.closest("race-track");
         
-        this.laneHeight = this.track ? parseInt(this.getAttribute('laneheight')) || 60: 60;
+        this.laneHeight = this.track?.laneHeight || 70;
         this.lanePos();
     }
 
@@ -33,7 +33,7 @@ export default class RaceHorse extends HTMLElement {
     // take in attribute info from html with name and key button to press
     keyPress(event) {
         if (!this.isPlaying) {
-            console.warn(`⛔ ${this.name} ignored key press, isPlaying=false`);
+            console.warn(`${this.name} ignored key press, isPlaying=false`);
             return;
         }
 
@@ -47,14 +47,10 @@ export default class RaceHorse extends HTMLElement {
     }
 
     startGame() {
-        if (this.isPlaying) {
-            console.warn(`⚠️ startGame() called multiple times for ${this.name}. Ignoring.`);
-            return;
-        }
         this.isPlaying = true;
         this.position = 0;
         this.updatePos();
-        console.log(`🏁 Horse ${this.name} is now racing! isPlaying=${this.isPlaying}`);
+        console.log(` Horse ${this.name} is now racing! isPlaying=${this.isPlaying}`);
 
         this.keyHandler = (event) => this.keyPress(event);
         document.addEventListener("keyup", (event) => this.keyPress(event));
@@ -64,9 +60,8 @@ export default class RaceHorse extends HTMLElement {
         if (this.isPlaying) {
             this.position += this.speed;
             this.updatePos();
-            console.log(`🚀 Moving horse ${this.name}! New position: ${this.position}px`);
         }else {
-            console.warn(`⛔ Horse ${this.name} tried to move but isPlaying=false`);
+            console.warn(`Horse ${this.name} tried to move but isPlaying=false`);
         }
     }
 
@@ -75,19 +70,14 @@ export default class RaceHorse extends HTMLElement {
     }
 
     updatePos() {
-        if (!this.horseEl) {
-            console.error(`❌ Error: horseEl is not found for ${this.name}`);
-            return;
-        }
         this.horseEl.style.transform = `translateX(${this.position}px)`;
-        console.log(`Horse ${this.name} updated position: ${this.position}px`);
     }
 
     resetGame() {
         this.isPlaying = false;
         this.position = 0;
         this.updatePos();
-        console.log(`🔄 Resetting horse ${this.name}. isPlaying is now FALSE.`);
+        console.log(`Resetting horse ${this.name}. isPlaying is now FALSE.`);
 
         if (this.keyHandler) {
             document.removeEventListener("keyup", this.keyHandler);
@@ -99,44 +89,45 @@ export default class RaceHorse extends HTMLElement {
         const horses = Array.from(this.track.querySelectorAll("race-horse"));
         const index = horses.indexOf(this);
 
-        this.horseEl.style.position = "absolute";
-        this.horseEl.style.top = `${index * this.laneHeight}px`
+        this.laneHeight = this.track.laneHeight || 70
 
-        this.nameTag.style.position = "absolute"; 
-        this.nameTag.style.top = `${index * this.track.laneHeight + this.track.laneHeight / 2 - 10}px`;
+        const laneTop = index * this.track.laneHeight;
+
+        this.horseEl.style.position = "absolute";
+        this.horseEl.style.top = `${laneTop}px`;
+
+        
     }
 
     getTemplateContent(){
         return `      
         <style>
-            .horse-container {
-                display: flex;
-                align-items: center;
-                position: absolute;
-                width: 100%;
-                height: ${this.laneHeight}px; /* Ensures each horse stays in its lane */
-            }
-            .horse {
-                font-size: 2rem;
-                transition: transform 0.1s linear;
-                margin-left: 20px;
-            }
-            .player-name {
-                width: 120px;
-                text-align: right;
-                font-weight: bold;
-                position: absolute;
-                left: -140px; /* Moves names outside the track but aligned */
-                top: 50%;
-                transform: translateY(-50%);
-            }
-            .emoji {
-                transform: scale(-1, 1);
-            }
-        </style>
+        .horse {
+            display: flex;
+            flex-direction: column;
+            position: absolute;
+            left: 0; 
+            font-size: 2rem;
+            transition: transform 0.1s linear;
+        }
+        .player {
+            top: -25;
+            font-weight: bold;
+            margin-bottom: 5px; 
+            text-align: center;
+            font-size: 1rem;
+            position: relative;
+        }
+        .emoji {
+            transform: scale(-1, 1);
+            margin: 0;
+            text-align:right;
+        }
+    </style>
         <div>
-            <p class="player">${this.playerInfo}</p>
+            
             <div class="horse">
+                <p class="player">${this.playerInfo}</p>
                 <p class="emoji">🐎</p>
             </div>
         </div>`;
