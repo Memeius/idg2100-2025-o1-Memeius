@@ -1,19 +1,21 @@
+// Used The Hacktivity all class and GPT o4 to help with the code
+// Handles the race logic, updates the track and check for the winner
 import { fireEvent } from "./event-fire.js";
 export default class RaceTrack extends HTMLElement {
     constructor(){
         super();
         this.attachShadow({mode: "open"})
-        
+        // Get attribute number for laneheight and empty array for horses
         this.laneHeight = parseInt(this.getAttribute('height')) || 100;
         this.horses = [];
 
+        // Display default winMsg and fills the component with the template content
         this.winningMsg = "Yet to be determined"
-
         this.shadowRoot.innerHTML = this.getTemplateContent();
     }
 
     connectedCallback() {
-        this.horses = Array.from(this.querySelectorAll("race-horse"));
+        this.horses = Array.from(this.querySelectorAll("race-horse")); // fills the array with horses
         this.winnerMsg = this.shadowRoot.querySelector(".winner-message");
         
         document.addEventListener("startGame", () => this.setFinishLine());
@@ -22,6 +24,7 @@ export default class RaceTrack extends HTMLElement {
         this.updateTrackSize();
     }
 
+    // Finding and dynamically setting the finishline this is triggered when the game starts
     setFinishLine() {
         const finishLine = this.shadowRoot.querySelector(".finish-line");
 
@@ -45,6 +48,7 @@ export default class RaceTrack extends HTMLElement {
         });
     }
 
+    // Checks if someone has won and if they have display msg and fire gameOver to stop further interaction until reset
     checkWinner (horse) {
         if (horse.getPos() >= this.trackLength - 110) {
             console.log(`${horse.getAttribute("name")} wins`);
@@ -54,7 +58,6 @@ export default class RaceTrack extends HTMLElement {
             this.winnerMsg.textContent = this.winningMsg;
 
             fireEvent("gameOver", {winner: horse.getAttribute("name")});
-            this.horses.forEach(e => e.isPlaying = false);
         }
     }
 

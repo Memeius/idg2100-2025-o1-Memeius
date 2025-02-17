@@ -1,3 +1,4 @@
+// Used The Hacktivity all class and GPT o4 to help with the code
 import { fireEvent } from "./event-fire.js";
 export default class CountdownComponent extends HTMLElement {
     constructor(){
@@ -18,7 +19,7 @@ export default class CountdownComponent extends HTMLElement {
     }
 
     startCountdown(){
-        this.goBtn.disabled = true;// disable the button until the game i over
+        this.goBtn.disabled = true; // Disable the button until the game is over
 
         this.countdownTimer = setInterval(() => {
             if (this.currentCount > 0){
@@ -36,10 +37,10 @@ export default class CountdownComponent extends HTMLElement {
 
 
     resetGame(){
-        clearInterval(this.countdownTimer);
-        this.seconds = this.getAttribute('seconds') || 5;
+        clearInterval(this.countdownTimer); // Stops the countdown
+        this.seconds = this.getAttribute('seconds') || 5; // Reset number
         this.currentCount = this.seconds;
-        this.countdownRender.textContent = this.currentCount;
+        this.countdownRender.textContent = this.currentCount; // Update display value
         this.goBtn.disabled = false
         fireEvent('resetGame')
         

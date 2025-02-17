@@ -1,13 +1,15 @@
-import {fireEvent} from "./event-fire.js"
+// Used The Hacktivity all class and GPT o4 to help with the code
 export default class RaceHorse extends HTMLElement {
     constructor(){
         super();
         this.attachShadow({mode: "open"})
         
+        // Get in data and display for in the game
         this.key = this.getAttribute('key') || "a";
         this.name = this.getAttribute('name') || "NoName";
         this.playerInfo = `${this.name} (Key: ${this.key.toUpperCase()})`
 
+        // Start pos, speed and play state
         this.position = 0;
         this.speed = 20;
         this.isPlaying = false;
@@ -24,15 +26,16 @@ export default class RaceHorse extends HTMLElement {
         document.addEventListener("resetGame", () => this.resetGame());
         document.addEventListener("gameOver", () => this.isPlaying = false)
 
+        // Finds the track and place the horse inside of a lane
         this.track = this.closest("race-track");
         this.laneHeight = this.track?.laneHeight || 70;
         this.lanePos();
     }
 
 
-    // take in attribute info from html with name and key button to press
+    // Input
     keyPress(event) {
-        if (!this.isPlaying) return;
+        if (!this.isPlaying) return; // stopes if game is over
         if (event.key === this.key) {
             this.move();
             console.log(`${this.name} moved to position ${this.position}`);
