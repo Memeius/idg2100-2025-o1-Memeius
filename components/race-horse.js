@@ -8,7 +8,7 @@ export default class RaceHorse extends HTMLElement {
         
         // Get in data and display for in the game
         this.key = this.getAttribute('key') || "a";
-        this.name = this.getAttribute('name') || "NoName";
+        this.name = this.getAttribute('horsename') || "NoName";
         this.playerInfo = `${this.name} (Key: ${this.key.toUpperCase()})`
 
         // Start pos, speed and play state
