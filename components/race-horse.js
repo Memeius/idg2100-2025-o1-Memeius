@@ -25,11 +25,6 @@ export default class RaceHorse extends HTMLElement {
         });
         document.addEventListener("resetGame", () => this.resetGame());
         document.addEventListener("gameOver", () => this.isPlaying = false)
-
-        // Finds the track and place the horse inside of a lane
-        this.track = this.closest("race-track");
-        this.laneHeight = this.track?.laneHeight || 70;
-        this.lanePos();
     }
 
 
@@ -80,18 +75,6 @@ export default class RaceHorse extends HTMLElement {
             document.removeEventListener("keyup", this.keyHandler);
             this.keyHandler = null
         }
-    }
-
-    lanePos() {
-        const horses = Array.from(this.track.querySelectorAll("race-horse"));
-        const index = horses.indexOf(this);
-
-        const laneTop = index * this.track.laneHeight;
-
-        this.horseEl.style.position = "absolute";
-        this.horseEl.style.top = `${laneTop}px`;
-
-        
     }
 
     getTemplateContent(){

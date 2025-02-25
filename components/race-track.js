@@ -21,6 +21,7 @@ export default class RaceTrack extends HTMLElement {
         document.addEventListener("startGame", () => this.setFinishLine());
         document.addEventListener("resetGame", () => this.resetWinnerMsg());
       
+        this.lanePos();
         this.updateTrackSize();
     }
 
@@ -44,7 +45,19 @@ export default class RaceTrack extends HTMLElement {
             track.style.height = `${this.horses.length * this.laneHeight}px`;
 
             
-            this.horses.forEach(horse => horse.lanePos());  
+            this.lanePos();  
+        });
+    }
+
+    lanePos() {
+        this.horses.forEach((horse, index) =>{
+            const laneTop = index * this.laneHeight;
+
+            const horseDiv = horse.shadowRoot.querySelector(".horse");
+            if (horseDiv) {
+                horseDiv.style.position = "absolute";
+                horseDiv.style.top = `${laneTop}px`;
+            }
         });
     }
 
