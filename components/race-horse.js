@@ -21,12 +21,12 @@ export default class RaceHorse extends HTMLElement {
     }
 
     connectedCallback() {
-        document.addEventListener("startGame", () => {
-            console.log("startGame event detected in race-track");
-            this.startGame();
+        document.addEventListener("race-start", () => {
+            console.log("race-start event detected in race-track");
+            this.raceStart();
         });
-        document.addEventListener("resetGame", () => this.resetGame());
-        document.addEventListener("gameOver", () => this.isPlaying = false)
+        document.addEventListener("race-reset", () => this.raceReset());
+        document.addEventListener("race-finished", () => this.isPlaying = false)
     }
 
 
@@ -39,7 +39,7 @@ export default class RaceHorse extends HTMLElement {
         }
     }
 
-    startGame() {
+    raceStart() {
         this.isPlaying = true;
         this.position = 0;
         this.updatePos();
@@ -69,7 +69,7 @@ export default class RaceHorse extends HTMLElement {
         this.horseEl.style.transform = `translateX(${this.position}px)`;
     }
 
-    resetGame() {
+    raceReset() {
         this.isPlaying = false;
         this.position = 0;
         this.updatePos();

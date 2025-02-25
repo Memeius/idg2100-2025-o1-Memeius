@@ -18,8 +18,8 @@ export default class RaceTrack extends HTMLElement {
         this.horses = Array.from(this.querySelectorAll("race-horse")); // fills the array with horses
         this.winnerMsg = this.shadowRoot.querySelector(".winner-message");
         
-        document.addEventListener("startGame", () => this.setFinishLine());
-        document.addEventListener("resetGame", () => this.resetWinnerMsg());
+        document.addEventListener("race-start", () => this.setFinishLine());
+        document.addEventListener("race-reset", () => this.resetWinnerMsg());
       
         this.lanePos();
         this.updateTrackSize();
@@ -64,7 +64,7 @@ export default class RaceTrack extends HTMLElement {
         });
     }
 
-    // Checks if someone has won and if they have display msg and fire gameOver to stop further interaction until reset
+    // Checks if someone has won and if they have display msg and fire race-finished to stop further interaction until reset
     checkWinner (event) {
         const {name, position} = event.detail;
         if (position >= this.trackLength - 110) {
@@ -74,7 +74,7 @@ export default class RaceTrack extends HTMLElement {
         
             this.winnerMsg.textContent = this.winningMsg;
 
-            fireEvent("gameOver", {winner: name});
+            fireEvent("race-finished", {winner: name});
         }
     }
 
@@ -84,7 +84,7 @@ export default class RaceTrack extends HTMLElement {
 
     getTemplateContent() {
         return `
-        <style>*
+        <style>
             .finish-line {
                 position: absolute;
                 top: 0;

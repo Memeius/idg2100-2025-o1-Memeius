@@ -10,16 +10,16 @@ export default class CountdownComponent extends HTMLElement {
 
         this.shadowRoot.innerHTML = this.getTemplateContent();
         
-        this.goBtn = this.shadowRoot.querySelector('#goButton');
+        this.startBtn = this.shadowRoot.querySelector('#startButton');
         this.resetBtn = this.shadowRoot.querySelector('#resetButton');
         this.countdownRender = this.shadowRoot.querySelector("#currentCount");
 
-        this.goBtn.addEventListener("click", () => this.startCountdown());
-        this.resetBtn.addEventListener("click", () => this.resetGame());
+        this.startBtn.addEventListener("click", () => this.startCountdown());
+        this.resetBtn.addEventListener("click", () => this.raceReset());
     }
 
     startCountdown(){
-        this.goBtn.disabled = true; // Disable the button until the game is over
+        this.startBtn.disabled = true; // Disable the button until the game is over
 
         this.countdownTimer = setInterval(() => {
             if (this.currentCount > 0){
@@ -30,19 +30,19 @@ export default class CountdownComponent extends HTMLElement {
             } else {
                 clearInterval(this.countdownTimer); 
                 this.shadowRoot.querySelector('#currentCount').textContent = "GO!!!";
-                fireEvent('startGame');
+                fireEvent('race-start');
             }
         }, 1000);
     }
 
 
-    resetGame(){
+    raceReset(){
         clearInterval(this.countdownTimer); // Stops the countdown
         this.seconds = this.getAttribute('seconds') || 5; // Reset number
         this.currentCount = this.seconds;
         this.countdownRender.textContent = this.currentCount; // Update display value
         this.goBtn.disabled = false
-        fireEvent('resetGame')
+        fireEvent('race-reset')
         
     }
 
@@ -50,7 +50,7 @@ export default class CountdownComponent extends HTMLElement {
         return `        
         <div>
             <div>
-                <button id="goButton">GO!</button>
+                <button id="startButton">GO!</button>
                 <button id="resetButton">Reset</button>
             </div>
             <p id="currentCount">${this.currentCount}</p>
