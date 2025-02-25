@@ -1,3 +1,5 @@
+import { fireEvent } from "./event-fire.js";
+
 // Used The Hacktivity all class and GPT o4 to help with the code
 export default class RaceHorse extends HTMLElement {
     constructor(){
@@ -33,8 +35,7 @@ export default class RaceHorse extends HTMLElement {
         if (!this.isPlaying) return; // stopes if game is over
         if (event.key === this.key) {
             this.move();
-            console.log(`${this.name} moved to position ${this.position}`);
-            this.track?.checkWinner(this); // check if the spesific horse has won 
+            
         }
     }
 
@@ -54,6 +55,9 @@ export default class RaceHorse extends HTMLElement {
         if (this.isPlaying) {
             this.position += this.speed;
             this.updatePos();
+
+            console.log(`${this.name} moved to position ${this.position}`);
+            fireEvent("horse-moved", {name: this.name, position: this.position});
         }
     }
 

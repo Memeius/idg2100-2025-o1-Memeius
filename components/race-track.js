@@ -23,6 +23,9 @@ export default class RaceTrack extends HTMLElement {
       
         this.lanePos();
         this.updateTrackSize();
+
+        
+        document.addEventListener("horse-moved", (event) => this.checkWinner(event));
     }
 
     // Finding and dynamically setting the finishline this is triggered when the game starts
@@ -62,15 +65,16 @@ export default class RaceTrack extends HTMLElement {
     }
 
     // Checks if someone has won and if they have display msg and fire gameOver to stop further interaction until reset
-    checkWinner (horse) {
-        if (horse.getPos() >= this.trackLength - 110) {
-            console.log(`${horse.getAttribute("name")} wins`);
+    checkWinner (event) {
+        const {name, position} = event.detail;
+        if (position >= this.trackLength - 110) {
+            console.log(`${name} wins`);
 
-            this.winningMsg = `${horse.getAttribute("name")} has won the race!`;
+            this.winningMsg = `${name} has won the race!`;
         
             this.winnerMsg.textContent = this.winningMsg;
 
-            fireEvent("gameOver", {winner: horse.getAttribute("name")});
+            fireEvent("gameOver", {winner: name});
         }
     }
 
