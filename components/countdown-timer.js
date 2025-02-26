@@ -41,7 +41,7 @@ export default class CountdownComponent extends HTMLElement {
         this.seconds = this.getAttribute('seconds') || 5; // Reset number
         this.currentCount = this.seconds;
         this.countdownRender.textContent = this.currentCount; // Update display value
-        this.goBtn.disabled = false
+        this.startBtn.disabled = false
         fireEvent('race-reset')
         
     }

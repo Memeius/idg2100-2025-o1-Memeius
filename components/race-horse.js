@@ -1,5 +1,4 @@
 import { fireEvent } from "./event-fire.js";
-
 // Used The Hacktivity all class and GPT o4 to help with the code
 export default class RaceHorse extends HTMLElement {
     constructor(){
@@ -29,13 +28,11 @@ export default class RaceHorse extends HTMLElement {
         document.addEventListener("race-finished", () => this.isPlaying = false)
     }
 
-
     // Input
     keyPress(event) {
         if (!this.isPlaying) return; // stopes if game is over
         if (event.key === this.key) {
             this.move();
-            
         }
     }
 
@@ -56,13 +53,8 @@ export default class RaceHorse extends HTMLElement {
             this.position += this.speed;
             this.updatePos();
 
-            console.log(`${this.name} moved to position ${this.position}`);
             fireEvent("horse-moved", {name: this.name, position: this.position});
         }
-    }
-
-    getPos() {
-        return this.position;
     }
 
     updatePos() {
@@ -114,10 +106,6 @@ export default class RaceHorse extends HTMLElement {
             </div>
         </div>`;
     }
-
-
-
-
 }
 customElements.define("race-horse", RaceHorse);
 // THIS COMPONENT IS TO ADD FUNCTIONALITY WHERE THE KEYPRESSES WILL MOVE THE HORSES along the track
