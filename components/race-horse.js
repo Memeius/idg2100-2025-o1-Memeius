@@ -20,10 +20,7 @@ export default class RaceHorse extends HTMLElement {
     }
 
     connectedCallback() {
-        document.addEventListener("race-start", () => {
-            console.log("race-start event detected in race-track");
-            this.raceStart();
-        });
+        document.addEventListener("race-start", () => this.raceStart());
         document.addEventListener("race-reset", () => this.raceReset());
         document.addEventListener("race-finished", () => this.isPlaying = false)
     }
@@ -79,7 +76,7 @@ export default class RaceHorse extends HTMLElement {
         .horse {
             display: flex;
             flex-direction: column;
-            position: absolute;
+            position: relative;
             left: 0; 
             font-size: 2rem;
             transition: transform 0.1s linear;
@@ -88,9 +85,8 @@ export default class RaceHorse extends HTMLElement {
             top: -25;
             font-weight: bold;
             margin-bottom: 5px; 
-            text-align: center;
+            text-align: left;
             font-size: 1rem;
-            position: relative;
         }
         .emoji {
             transform: scale(-1, 1);
@@ -99,7 +95,6 @@ export default class RaceHorse extends HTMLElement {
         }
     </style>
         <div>
-            
             <div class="horse">
                 <p class="player">${this.playerInfo}</p>
                 <p class="emoji">🐎</p>

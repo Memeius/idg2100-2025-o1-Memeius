@@ -5,8 +5,7 @@ export default class RaceTrack extends HTMLElement {
     constructor(){
         super();
         this.attachShadow({mode: "open"})
-        // Get attribute number for laneheight and empty array for horses
-        this.laneHeight = parseInt(this.getAttribute('height')) || 100;
+        // Get empty array for horses
         this.horses = [];
 
         // Display default winMsg and fills the component with the template content
@@ -21,10 +20,8 @@ export default class RaceTrack extends HTMLElement {
         document.addEventListener("race-start", () => this.setFinishLine());
         document.addEventListener("race-reset", () => this.resetWinnerMsg());
       
-        this.lanePos();
         this.updateTrackSize();
 
-        
         document.addEventListener("horse-moved", (event) => this.checkWinner(event));
     }
 
@@ -44,25 +41,10 @@ export default class RaceTrack extends HTMLElement {
         requestAnimationFrame(() => {
             this.trackLength = this.offsetWidth;
 
-            track.style.width = `${this.trackLength}px`
-            track.style.height = `${this.horses.length * this.laneHeight}px`;
-
-            
-            this.lanePos();  
+            track.style.width = `${this.trackLength}px` 
         });
     }
 
-    lanePos() {
-        this.horses.forEach((horse, index) =>{
-            const laneTop = index * this.laneHeight;
-
-            const horseDiv = horse.shadowRoot.querySelector(".horse");
-            if (horseDiv) {
-                horseDiv.style.position = "absolute";
-                horseDiv.style.top = `${laneTop}px`;
-            }
-        });
-    }
 
     // Checks if someone has won and if they have display msg and fire race-finished to stop further interaction until reset
     checkWinner (event) {
