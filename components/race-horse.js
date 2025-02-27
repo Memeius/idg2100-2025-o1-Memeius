@@ -80,6 +80,7 @@ export default class RaceHorse extends HTMLElement {
             left: 0; 
             font-size: 2rem;
             transition: transform 0.1s linear;
+            z-index: 1;
         }
         .player {
             top: -25;

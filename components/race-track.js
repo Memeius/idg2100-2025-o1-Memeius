@@ -49,7 +49,7 @@ export default class RaceTrack extends HTMLElement {
     // Checks if someone has won and if they have display msg and fire race-finished to stop further interaction until reset
     checkWinner (event) {
         const {name, position} = event.detail;
-        if (position >= this.trackLength - 110) {
+        if (position >= this.trackLength - 118) {
             console.log(`${name} wins`);
 
             this.winningMsg = `${name} has won the race!`;
@@ -74,6 +74,7 @@ export default class RaceTrack extends HTMLElement {
                 width: 10px;
                 height: 100%;
                 background-color: red;
+                z-index: 0;
             }
             .winner-message {
                 margin-top: 10px;
@@ -82,6 +83,8 @@ export default class RaceTrack extends HTMLElement {
                 text-align: center;
                 color: #2c3e50;
                 background-color: yellow;
+                z-index: 1;
+                position: relative;
             }
         </style>
         <div class="track">
