@@ -21,7 +21,7 @@ export default class RaceHistory extends HTMLElement {
         raceRecord.textContent = `(${timestamp}) ${winner} won the race`;
         this.historyLi.prepend(raceRecord);
 
-        //store 10 latest results
+        //display 10 latest results
         let storedResults = JSON.parse(localStorage.getItem("RACE_HISTORY")) || [];
         storedResults.unshift({timestamp, winner});
         storedResults = storedResults.slice(0, 10);
@@ -49,7 +49,7 @@ export default class RaceHistory extends HTMLElement {
             .history-container {
                 font-size: 1.1rem;
             }
-            ul:first-child {
+            li:first-child {
                 font-weight: bold;
                 font-size: 1.2rem;
             }

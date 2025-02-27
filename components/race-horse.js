@@ -17,6 +17,8 @@ export default class RaceHorse extends HTMLElement {
 
         this.shadowRoot.innerHTML = this.getTemplateContent();
         this.horseEl = this.shadowRoot.querySelector(".horse");
+        
+        document.addEventListener("keyup", (event) => this.keyPress(event)); 
     }
 
     connectedCallback() {
@@ -28,7 +30,7 @@ export default class RaceHorse extends HTMLElement {
     // Input
     keyPress(event) {
         if (!this.isPlaying) return; // stopes if game is over
-        if (event.key === this.key) {
+        if (this.isPlaying && event.key === this.key) {
             this.move();
         }
     }
@@ -38,18 +40,12 @@ export default class RaceHorse extends HTMLElement {
         this.position = 0;
         this.updatePos();
         console.log(` Horse ${this.name} is now racing! isPlaying=${this.isPlaying}`);
-
-        if (!this.keyHandler) {
-            this.keyHandler = (event) => this.keyPress(event);
-            document.addEventListener("keyup", (event) => this.keyPress(event));   
-        }
     }
 
     move() {
         if (this.isPlaying) {
             this.position += this.speed;
             this.updatePos();
-
             fireEvent("horse-moved", {name: this.name, position: this.position});
         }
     }
@@ -63,11 +59,6 @@ export default class RaceHorse extends HTMLElement {
         this.position = 0;
         this.updatePos();
         console.log(`Resetting horse ${this.name}. isPlaying is now FALSE.`);
-
-        if (this.keyHandler) {
-            document.removeEventListener("keyup", this.keyHandler);
-            this.keyHandler = null
-        }
     }
 
     getTemplateContent(){
@@ -104,4 +95,3 @@ export default class RaceHorse extends HTMLElement {
     }
 }
 customElements.define("race-horse", RaceHorse);
-// THIS COMPONENT IS TO ADD FUNCTIONALITY WHERE THE KEYPRESSES WILL MOVE THE HORSES along the track
