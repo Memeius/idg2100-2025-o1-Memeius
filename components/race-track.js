@@ -8,6 +8,9 @@ export default class RaceTrack extends HTMLElement {
         // Get empty array for horses
         this.horses = [];
 
+        // This variable will set the number used to substract with the track lenght to place the finish line
+        this.finishLinePos = 100;
+
         // Display default winMsg and fills the component with the template content
         this.winningMsg = "Yet to be determined"
         this.shadowRoot.innerHTML = this.getTemplateContent();
@@ -29,31 +32,25 @@ export default class RaceTrack extends HTMLElement {
     setFinishLine() {
         const finishLine = this.shadowRoot.querySelector(".finish-line");
 
-        requestAnimationFrame(() => {
-            this.trackLength = this.offsetWidth;
-            finishLine.style.left = `${this.trackLength - 100}px`;
-        });
+        this.trackLength = this.offsetWidth;
+        finishLine.style.left = `${this.trackLength - this.finishLinePos}px`;
     }
 
     updateTrackSize() {
         const track = this.shadowRoot.querySelector(".track");
 
-        requestAnimationFrame(() => {
-            this.trackLength = this.offsetWidth;
-
-            track.style.width = `${this.trackLength}px` 
-        });
+        this.trackLength = this.offsetWidth;
+        track.style.width = `${this.trackLength}px`;
     }
-
 
     // Checks if someone has won and if they have display msg and fire race-finished to stop further interaction until reset
     checkWinner (event) {
         const {name, position} = event.detail;
-        if (position >= this.trackLength - 118) {
+        // Using finishLinePos plus 18 to make the placement more accurate with the horse
+        if (position >= this.trackLength - (this.finishLinePos + 18)) {
             console.log(`${name} wins`);
 
             this.winningMsg = `${name} has won the race!`;
-        
             this.winnerMsg.textContent = this.winningMsg;
 
             fireEvent("race-finished", {winner: name});
@@ -94,6 +91,5 @@ export default class RaceTrack extends HTMLElement {
         <div class="winner-message">${this.winningMsg}</div>
         `;
     }
-
 }
 customElements.define("race-track", RaceTrack);

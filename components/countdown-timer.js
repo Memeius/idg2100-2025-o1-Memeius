@@ -21,29 +21,28 @@ export default class CountdownComponent extends HTMLElement {
     startCountdown(){
         this.startBtn.disabled = true; // Disable the button until the game is over
 
-        this.countdownTimer = setInterval(() => {
-            if (this.currentCount > 0){
-                this.shadowRoot.querySelector('#currentCount').textContent = this.currentCount;
-                this.currentCount--;
-                
+        this.countdownRender.textContent = this.currentCount;
 
+        this.countdownTimer = setInterval(() => {
+            if (this.currentCount > 1){
+                this.currentCount--;
+                this.countdownRender.textContent = this.currentCount;
+                
             } else {
                 clearInterval(this.countdownTimer); 
-                this.shadowRoot.querySelector('#currentCount').textContent = "GO!!!";
+                this.countdownRender.textContent = "GO!!!";
                 fireEvent('race-start');
             }
         }, 1000);
     }
-
 
     raceReset(){
         clearInterval(this.countdownTimer); // Stops the countdown
         this.seconds = this.getAttribute('seconds') || 5; // Reset number
         this.currentCount = this.seconds;
         this.countdownRender.textContent = this.currentCount; // Update display value
-        this.startBtn.disabled = false
-        fireEvent('race-reset')
-        
+        this.startBtn.disabled = false;
+        fireEvent('race-reset');
     }
 
     getTemplateContent(){
