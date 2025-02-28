@@ -5,7 +5,6 @@ body {
 race-track {
     width: 80vw;
     max-width: 100%;
-    min-width: 600px;
     border: 2px solid black;
     position: relative;
     overflow: hidden;

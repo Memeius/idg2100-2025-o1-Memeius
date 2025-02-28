@@ -74,7 +74,6 @@ export default class RaceHorse extends HTMLElement {
             z-index: 1;
         }
         .player {
-            top: -25;
             font-weight: bold;
             margin-bottom: 5px; 
             text-align: left;

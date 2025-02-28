@@ -46,7 +46,27 @@ export default class CountdownComponent extends HTMLElement {
     }
 
     getTemplateContent(){
-        return `        
+        return `
+        <style>
+            button {
+                font-size: 1.1rem;
+                padding: 15px;
+                margin: 10px;
+                width: 80px;
+                background: lightsteelblue;
+                border: 1px solid grey;
+                cursor: pointer;
+            }
+
+            #currentCount {
+                padding: 15px;
+                margin: 10px;
+                font-size: 1.2rem;
+                font-weight: bold;
+                text-align: center;
+                border: 1px solid grey;
+            }
+        </style>        
         <div>
             <div>
                 <button id="startButton">GO!</button>
