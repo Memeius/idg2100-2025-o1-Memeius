@@ -3,7 +3,7 @@
 export default class RaceTrack extends HTMLElement {
     constructor(){
         super();
-        this.attachShadow({mode: "open"})
+        this.attachShadow({mode: "open"});
         // Get empty array for horses
         this.horses = [];
 
@@ -11,7 +11,7 @@ export default class RaceTrack extends HTMLElement {
         this.finishLinePos = 100;
 
         // Display default winMsg and fills the component with the template content
-        this.winningMsg = "Yet to be determined"
+        this.winningMsg = "Yet to be determined";
         this.shadowRoot.innerHTML = this.getTemplateContent();
     }
 
@@ -21,8 +21,6 @@ export default class RaceTrack extends HTMLElement {
         
         document.addEventListener("race-start", () => this.setFinishLine());
         document.addEventListener("race-reset", () => this.resetWinnerMsg());
-      
-        this.updateTrackSize();
 
         document.addEventListener("horse-moved", (event) => this.checkWinner(event));
     }
@@ -33,13 +31,6 @@ export default class RaceTrack extends HTMLElement {
 
         this.trackLength = this.offsetWidth;
         finishLine.style.left = `${this.trackLength - this.finishLinePos}px`;
-    }
-
-    updateTrackSize() {
-        const track = this.shadowRoot.querySelector(".track");
-
-        this.trackLength = this.offsetWidth;
-        track.style.width = `${this.trackLength}px`;
     }
 
     // Checks if someone has won and if they have display msg and fire race-finished to stop further interaction until reset

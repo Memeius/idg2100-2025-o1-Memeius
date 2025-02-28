@@ -2,7 +2,7 @@
 export default class RaceHorse extends HTMLElement {
     constructor(){
         super();
-        this.attachShadow({mode: "open"})
+        this.attachShadow({mode: "open"});
         
         // Get in data and display for in the game
         this.key = this.getAttribute('key') || "a";
@@ -23,12 +23,12 @@ export default class RaceHorse extends HTMLElement {
     connectedCallback() {
         document.addEventListener("race-start", () => this.raceStart());
         document.addEventListener("race-reset", () => this.raceReset());
-        document.addEventListener("race-finished", () => this.isPlaying = false)
+        document.addEventListener("race-finished", () => this.isPlaying = false);
     }
 
     // Input
     keyPress(event) {
-        if (!this.isPlaying) return; // stopes if game is over
+        if (!this.isPlaying) return; // Stop if game is over
         if (this.isPlaying && event.key === this.key) {
             this.move();
         }
