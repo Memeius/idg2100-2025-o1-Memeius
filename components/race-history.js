@@ -35,7 +35,7 @@ export default class RaceHistory extends HTMLElement {
         this.results.forEach(({timestamp, winner}) => {
             const raceRecord = document.createElement("li");
             raceRecord.textContent = `${timestamp} - ${winner} won the race`;
-            this.historyLi.appendChild(raceRecord)
+            this.historyLi.appendChild(raceRecord);
         });
     }
 
