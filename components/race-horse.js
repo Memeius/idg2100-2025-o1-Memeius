@@ -29,7 +29,7 @@ export default class RaceHorse extends HTMLElement {
     // Input
     keyPress(event) {
         if (!this.isPlaying) return; // Stop if game is over
-        if (this.isPlaying && event.key === this.key) {
+        if (event.key === this.key) {
             this.move();
         }
     }
@@ -65,7 +65,6 @@ export default class RaceHorse extends HTMLElement {
             display: flex;
             flex-direction: column;
             position: relative;
-            left: 0; 
             font-size: 2rem;
             transition: transform 0.1s linear;
             z-index: 1;
