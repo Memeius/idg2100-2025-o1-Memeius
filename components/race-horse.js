@@ -7,7 +7,7 @@ export default class RaceHorse extends HTMLElement {
         // Get in data and display for in the game
         this.key = this.getAttribute('key') || "a";
         this.name = this.getAttribute('horsename') || "NoName";
-        this.playerInfo = `${this.name} (Key: ${this.key.toUpperCase()})`
+        this.playerInfo = `${this.name} (Key: ${this.key.toUpperCase()})`;
 
         // Start pos, speed and play state
         this.position = 0;
@@ -38,7 +38,6 @@ export default class RaceHorse extends HTMLElement {
         this.isPlaying = true;
         this.position = 0;
         this.updatePos();
-        console.log(` Horse ${this.name} is now racing! isPlaying=${this.isPlaying}`);
     }
 
     move() {
@@ -57,7 +56,6 @@ export default class RaceHorse extends HTMLElement {
         this.isPlaying = false;
         this.position = 0;
         this.updatePos();
-        console.log(`Resetting horse ${this.name}. isPlaying is now FALSE.`);
     }
 
     getTemplateContent(){

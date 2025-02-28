@@ -4,8 +4,6 @@ export default class RaceTrack extends HTMLElement {
     constructor(){
         super();
         this.attachShadow({mode: "open"});
-        // Get empty array for horses
-        this.horses = [];
 
         // This variable will set the number used to substract with the track lenght to place the finish line
         this.finishLinePos = 100;
@@ -16,7 +14,6 @@ export default class RaceTrack extends HTMLElement {
     }
 
     connectedCallback() {
-        this.horses = Array.from(this.querySelectorAll("race-horse")); // fills the array with horses
         this.winnerMsg = this.shadowRoot.querySelector(".winner-message");
         
         document.addEventListener("race-start", () => this.setFinishLine());
