@@ -1,4 +1,3 @@
-import { fireEvent } from "./event-fire.js";
 // Used The Hacktivity all class and GPT o4 to help with the code
 export default class RaceHorse extends HTMLElement {
     constructor(){
@@ -46,7 +45,7 @@ export default class RaceHorse extends HTMLElement {
         if (this.isPlaying) {
             this.position += this.speed;
             this.updatePos();
-            fireEvent("horse-moved", {name: this.name, position: this.position});
+            document.dispatchEvent(new CustomEvent("horse-moved",{detail:{name: this.name, position: this.position}}));
         }
     }
 

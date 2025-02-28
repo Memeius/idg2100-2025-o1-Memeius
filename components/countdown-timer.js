@@ -1,5 +1,4 @@
 // Used The Hacktivity all class and GPT o4 to help with the code
-import { fireEvent } from "./event-fire.js";
 export default class CountdownComponent extends HTMLElement {
     constructor(){
         super();
@@ -18,6 +17,10 @@ export default class CountdownComponent extends HTMLElement {
         this.resetBtn.addEventListener("click", () => this.raceReset());
     }
 
+    fireEvent(eventName, payload) {
+        document.dispatchEvent(new CustomEvent(eventName,{detail:payload}));
+    }
+
     startCountdown(){
         this.startBtn.disabled = true; // Disable the button until the game is over
 
@@ -27,11 +30,10 @@ export default class CountdownComponent extends HTMLElement {
             if (this.currentCount > 1){
                 this.currentCount--;
                 this.countdownRender.textContent = this.currentCount;
-                
             } else {
                 clearInterval(this.countdownTimer); 
                 this.countdownRender.textContent = "GO!!!";
-                fireEvent('race-start');
+                this.fireEvent('race-start');
             }
         }, 1000);
     }
@@ -42,7 +44,7 @@ export default class CountdownComponent extends HTMLElement {
         this.currentCount = this.seconds;
         this.countdownRender.textContent = this.currentCount; // Update display value
         this.startBtn.disabled = false;
-        fireEvent('race-reset');
+        this.fireEvent('race-reset');
     }
 
     getTemplateContent(){
@@ -75,10 +77,5 @@ export default class CountdownComponent extends HTMLElement {
             <p id="currentCount">${this.currentCount}</p>
         </div>`;
     }
-
-
-    
-    
-
 }
 customElements.define("countdown-timer", CountdownComponent);

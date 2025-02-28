@@ -1,6 +1,5 @@
 // Used The Hacktivity all class and GPT o4 to help with the code
 // Handles the race logic, updates the track and check for the winner
-import { fireEvent } from "./event-fire.js";
 export default class RaceTrack extends HTMLElement {
     constructor(){
         super();
@@ -53,7 +52,7 @@ export default class RaceTrack extends HTMLElement {
             this.winningMsg = `${name} has won the race!`;
             this.winnerMsg.textContent = this.winningMsg;
 
-            fireEvent("race-finished", {winner: name});
+            document.dispatchEvent(new CustomEvent("race-finished",{detail:{winner: name}}));
         }
     }
 

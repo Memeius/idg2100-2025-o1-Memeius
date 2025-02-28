@@ -18,7 +18,7 @@ export default class RaceHistory extends HTMLElement {
         const timestamp = new Date().toLocaleString();
         const raceRecord = document.createElement("li");
         
-        raceRecord.textContent = `(${timestamp}) ${winner} won the race`;
+        raceRecord.textContent = `${timestamp} - ${winner} won the race`;
         this.historyLi.prepend(raceRecord);
 
         // Display 10 latest results
@@ -34,7 +34,7 @@ export default class RaceHistory extends HTMLElement {
         this.historyLi.innerHTML = "";
         this.results.forEach(({timestamp, winner}) => {
             const raceRecord = document.createElement("li");
-            raceRecord.textContent = `(${timestamp}) ${winner} won the race`;
+            raceRecord.textContent = `${timestamp} - ${winner} won the race`;
             this.historyLi.appendChild(raceRecord)
         });
     }
@@ -44,6 +44,9 @@ export default class RaceHistory extends HTMLElement {
         <style>
             .history-container {
                 font-size: 1.1rem;
+            }
+            ul {
+                margin: 0;
             }
             li:first-child {
                 font-weight: bold;
